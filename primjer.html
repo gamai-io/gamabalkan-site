@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primjer izvještaja — ulazni računi (demo podaci) | GAMA BALKAN</title>
+<meta name="description" content="Primjer kako izgleda mjesečni izvještaj ulaznih računa: provjera PDV-a, IBAN-a i duplikata, sa dokazom o vremenskom žigu. Svi podaci u primjeru su izmišljeni.">
+<link rel="canonical" href="https://gamabalkan.io/primjer.html">
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#0e1116;--mut:#5a6472;--line:#e4e8ee;--ok:#0a6b3c;--bad:#b3122b;--bg:#f6f8fb}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,system-ui,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 22px}
+h1{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.4px;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#fff4e5;color:#8a5300;font-size:12.5px;font-weight:700;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:650}
+td.r,th.r{text-align:right;white-space:nowrap}
+.ok{color:var(--ok);font-weight:700}
+.bad{color:var(--bad);font-weight:700}
+pre{background:#0f1216;color:#e9eef7;border-radius:12px;padding:14px;overflow:auto;font-size:13px}
+.note{background:var(--bg);border-radius:12px;padding:14px 16px;color:var(--mut);font-size:14.5px;margin-top:18px}
+a{color:#0b5cff}
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">DEMO — svi podaci su izmišljeni</span>
+  <h1>Mjesečni izvještaj ulaznih računa</h1>
+  <p class="sub">Ovako izgleda paket koji knjigovodstvo dobije: svaki račun pročitan, provjeren i zapečaćen. U primjeru su izmišljeni dobavljači i brojevi.</p>
+
+  <table>
+    <tr><th>#</th><th>Dobavljač</th><th>Broj računa</th><th class="r">Osnovica</th><th class="r">PDV 17%</th><th class="r">Ukupno</th><th>Provjera</th></tr>
+    <tr><td>1</td><td>Primjer-dobavljač d.o.o.</td><td>2026-0417</td><td class="r">1.000,00</td><td class="r">170,00</td><td class="r">1.170,00</td><td class="ok">OK</td></tr>
+    <tr><td>2</td><td>Testni servis d.o.o.</td><td>2026-0418</td><td class="r">1.000,00</td><td class="r">290,00</td><td class="r">1.290,00</td><td class="bad">PROBLEM — PDV nije 17%</td></tr>
+    <tr><td>3</td><td>Primjer-dobavljač d.o.o.</td><td>2026-0417</td><td class="r">1.000,00</td><td class="r">170,00</td><td class="r">1.170,00</td><td class="bad">PROBLEM — duplikat</td></tr>
+  </table>
+
+  <h2 style="font-size:19px;margin:26px 0 8px">Šta sistem provjerava</h2>
+  <ul style="color:var(--mut);font-size:15px;line-height:1.8">
+    <li><b>PDV 17%</b> — preračunat iz osnovice, upoređen sa iznosom na računu (tolerancija 0,02)</li>
+    <li><b>Zbir</b> — osnovica + PDV = ukupno</li>
+    <li><b>IBAN</b> — format i kontrolna cifra</li>
+    <li><b>Duplikat</b> — isti dobavljač + isti broj računa se ne knjiži dvaput</li>
+    <li><b>Dokaz</b> — SHA-256 otisak i RFC 3161 vremenski žig za svaki dokument</li>
+  </ul>
+
+  <h2 style="font-size:19px;margin:26px 0 8px">Primjer dokaza (izmišljeni hash)</h2>
+<pre>racun_2026-0418.pdf
+  ├ OCR / tekst         → 4 polja pronađena
+  ├ PDV 17%             → očekivano 170.00
+  ├ na računu           → 290.00   ⚠ PROBLEM
+  ├ IBAN                → format ispravan
+  ├ SHA-256             → 6f1c0a9d2b7e4c58…
+  └ vremenski žig       → Granted (RFC 3161, FreeTSA)</pre>
+
+  <div class="note">
+    U stvarnom radu sistem ne prihvata račun dok se aritmetika ne slaže. Izvještaj ide knjigovodstvu kao PDF + CSV, a dokumenti ostaju u arhivi sa žigom.
+  </div>
+
+  <footer>
+    GAMA BALKAN · <a href="https://gamabalkan.io/">gamabalkan.io</a> · <a href="mailto:info@gamabalkan.io">info@gamabalkan.io</a>
+  </footer>
+</div>
+</body>
+</html>

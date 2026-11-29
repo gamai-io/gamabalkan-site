@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI modeli i agenti — bosanski CUA, GAMACODE harness | GAMA BALKAN</title>
+<meta name="description" content="Bosanski AI modeli i agenti: CUA modeli (lumi-vl 8B/27B, 70,8% / 74,5% grounding), tool-calling modeli, GAMACODE harness i agenti koji rade u ERP-u. Sve na našoj infrastrukturi.">
+<link rel="canonical" href="https://gamabalkan.io/ai.html">
+<meta property="og:title" content="AI modeli i agenti — bosanski CUA i GAMACODE">
+<meta property="og:description" content="Prvi bosanski CUA modeli koje smo objavili: lumi-vl-27b-cua (74,5% grounding) i lumi-vl-8b-cua (70,8%). Agenti koji vide ekran i rade u ERP-u.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gamabalkan.io/ai.html">
+<meta property="og:image" content="https://gamabalkan.io/og-image.png">
+<style>
+:root{--ink:#0e1116;--mut:#5a6472;--line:#e4e8ee;--acc:#0b5cff;--acc2:#0a6b3c;--bg:#f6f8fb;--gold:#8a5300}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 -apple-system,Segoe UI,Roboto,system-ui,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);z-index:9}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#0b5cff,#6aa2ff);color:#fff;display:grid;place-items:center;font-weight:800}
+.brand b{font-size:17px}.brand div{font-size:12.5px;color:var(--mut)}
+nav{margin-left:auto;display:flex;gap:16px;font-size:14.5px;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none}nav a:hover,nav a.on{color:var(--ink)}
+.hero{padding:46px 0 30px;background:linear-gradient(180deg,#fbfcff,#fff)}
+h1{font-size:clamp(28px,4.2vw,44px);line-height:1.1;letter-spacing:-.7px;margin:0 0 14px}
+.lead{font-size:19px;color:var(--mut);max-width:760px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0}
+.chip{font-size:12.5px;font-weight:650;padding:5px 10px;border-radius:999px;background:#eef4ff;color:#0b47c4}
+.chip.g{background:#eaf7ef;color:#0a6b3c}
+.chip.y{background:#fff6e5;color:var(--gold)}
+section{padding:38px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(21px,2.6vw,30px);letter-spacing:-.4px;margin:0 0 8px}
+.sub{color:var(--mut);max-width:780px;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:14.6px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:650}
+td.r,th.r{text-align:right;white-space:nowrap}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px}
+.card b{display:block;margin-bottom:5px}
+.card p{margin:0;color:var(--mut);font-size:14.5px}
+code{background:var(--bg);padding:1px 5px;border-radius:5px;font-size:13.5px}
+pre{background:#0f1216;color:#e9eef7;border-radius:12px;padding:14px;overflow:auto;font-size:13px}
+.note{background:var(--bg);border-radius:12px;padding:14px 16px;color:var(--mut);font-size:14.5px}
+.big{display:flex;gap:26px;flex-wrap:wrap;margin:18px 0 0}
+.stat{flex:1;min-width:180px}
+.stat .n{font-size:34px;font-weight:800;letter-spacing:-1px;color:var(--acc2)}
+.stat .l{color:var(--mut);font-size:13.5px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:650}
+.btn.p{background:linear-gradient(135deg,#0b5cff,#2a7bff);color:#fff;box-shadow:0 6px 18px rgba(11,92,255,.22)}
+.btn.p:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(11,92,255,.30)}
+.btn{transition:transform .15s ease,box-shadow .15s ease}
+.btn.s:hover{border-color:#b9c9e6;background:#f7faff}
+.contact{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:16px}
+.contact a{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:600}
+.contact a:hover{border-color:#b9c9e6;background:#f7faff}
+.contact .ic{width:34px;height:34px;border-radius:9px;background:#eef4ff;color:#0b47c4;display:grid;place-items:center;font-size:16px}
+.contact small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+.btn.s{border:1px solid var(--line);color:var(--ink)}
+footer{padding:26px 0;border-top:1px solid var(--line);color:var(--mut);font-size:13.6px}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo">GB</div>
+  <div class="brand"><b>GAMA BALKAN</b><div>digitalne usluge za firme · dio gamAI tima</div></div>
+  <nav>
+    <a href="/#usluge">Usluge</a>
+    <a href="/ai.html" class="on">AI modeli</a>
+    <a href="/primjer.html">Primjer</a>
+    <a href="/#cijena">Cijena</a>
+    <a href="mailto:admin@gamai.io">Kontakt</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="chip g">Bosanski modeli · naša infrastruktura</span>
+  <h1>AI modeli i agenti — bosanski, i rade na vašem ERP-u</h1>
+  <p class="lead">GAMA BALKAN je poslovni dio <a href="https://gamai.io">gamAI</a> tima. Modele treniramo i objavljujemo pod
+  <a href="https://huggingface.co/BH-Language-AI">BH-Language-AI</a>: 33 modela i 42 dataseta za bosanski jezik — od malih
+  CPU modela do <b>CUA</b> modela koji vide ekran i klikću u aplikacijama.</p>
+  <div class="chips">
+    <span class="chip">CUA: 74,5% grounding (27B) · 70,8% (8B)</span>
+    <span class="chip">tool-calling agenti</span>
+    <span class="chip">GAMACODE harness</span>
+    <span class="chip y">radi bez interneta</span>
+  </div>
+  <div class="big">
+    <div class="stat"><div class="n">33</div><div class="l">modela na Hugging Face</div></div>
+    <div class="stat"><div class="n">42</div><div class="l">dataseta za bosanski</div></div>
+    <div class="stat"><div class="n">36.738</div><div class="l">preuzimanja (naš tim, svi nalozi)</div></div>
+    <div class="stat"><div class="n">9/45</div><div class="l">prihvaćenih dokaza na vanjskom takmičenju</div></div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Šta je CUA i zašto je to drugi nivo</h2>
+  <p class="sub">CUA (computer-use agent) je model koji ne „priča" o poslu, nego gleda snimak ekrana i izvršava korake:
+  otvori ERP, nađe kupca, unese stavku, pošalje ponudu. Naši CUA modeli su trenirani na stvarnim ekranima i zadacima.</p>
+  <table>
+    <tr><th>Model</th><th>Veličina</th><th>Namjena</th><th class="r">Grounding</th><th class="r">Preuzimanja</th></tr>
+    <tr><td><b>lumi-vl-27b-cua</b></td><td>27B</td><td>najtačniji CUA — kompleksni ekrani, više koraka</td><td class="r"><b>74,5%</b></td><td class="r">29</td></tr>
+    <tr><td><b>lumi-vl-8b-cua</b></td><td>8B</td><td>jeftin CUA — jedan GPU, brz, dovoljan za forme</td><td class="r"><b>70,8%</b></td><td class="r">71</td></tr>
+    <tr><td>bh-vision-2-8b-cura</td><td>8B</td><td>čitanje ekrana i dokumenata (OCR + razumijevanje)</td><td class="r">—</td><td class="r">37</td></tr>
+    <tr><td>bh-speech-1-2b</td><td>2B</td><td>govor u tekst (bosanski) — diktafon, pozivi</td><td class="r">—</td><td class="r">27</td></tr>
+  </table>
+  <p class="note">Grounding je mjeren na našem skupu ekranskih zadataka (klik na pravi element). Metodologija i skripte su u
+  repozitorijima; brojevi su naši, ne sa tuđe ljestvice — i tako ih i predstavljamo.</p>
+</div></section>
+
+<section id="mjerenje"><div class="wrap">
+  <h2>Kako mjerimo grounding (da brojevi budu provjerljivi)</h2>
+  <p class="sub">Grounding = model dobije snimak ekrana i instrukciju, a mi gledamo da li je kliknuo na pravi element.
+  Nema „subjektivne ocjene": hit ili promašaj, sa tolerancijom od 50 piksela.</p>
+  <div class="grid">
+    <div class="card"><b>1. Skup zadataka</b><p>Stvarni ekrani: ERP forme, tabele, dugmad, dijalozi. Svaki zadatak ima tačan element i koordinate.</p></div>
+    <div class="card"><b>2. Protokol</b><p>Isti prompt, ista rezolucija, temperatura 0. Model vraća koordinate; mi računamo pogodak unutar 50 px.</p></div>
+    <div class="card"><b>3. Ponavljanje</b><p>Rezultat se ne objavljuje iz jednog prolaza; brojevi su prosjek preko serije, sa brojem zadataka.</p></div>
+    <div class="card"><b>4. Skripta je javna</b><p><code>gamai-evals</code> u našem GitHub org-u — možeš pustiti sam i dobiti svoj broj.</p></div>
+  </div>
+  <p class="note">Zato na sajtu stoji 70,8% (8B) i 74,5% (27B) — to su naši brojevi na našem skupu, ne tuđa ljestvica.
+  Kad objavimo novi rezultat, objavljujemo i broj zadataka i datum mjerenja.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Modeli za tekst i alate (jeftini, za server bez GPU-a)</h2>
+  <p class="sub">Kad zadatak ne traži ekran, nego razumijevanje teksta i poziv alata (SQL, mejl, dokument), koristimo manje modele —
+  rade na CPU-u i ne troše API kredite.</p>
+  <table>
+    <tr><th>Model</th><th>Veličina</th><th>Za šta</th><th class="r">Preuzimanja</th></tr>
+    <tr><td><b>bh-agentmujo-1-9b-9q-bundle</b></td><td>9B Q8</td><td>tool-calling agent (naš najkorišćeniji model)</td><td class="r"><b>5.508</b></td></tr>
+    <tr><td>bh-agentmujo-1-9b</td><td>9B</td><td>agent, bolji na dužim zadacima</td><td class="r">1.008</td></tr>
+    <tr><td>bh-agentmujo-1-4b / 1-2b</td><td>4B / 2B</td><td>brzi agenti za male servere</td><td class="r">365 / 128</td></tr>
+    <tr><td>bs-qwen35-9b-agent-nonthink-v08-gguf</td><td>9B Q8</td><td>agent bez „razmišljanja" — stabilan JSON</td><td class="r">388</td></tr>
+    <tr><td>bh-llm-basic-1-2b</td><td>2B</td><td>CPU model za klasifikaciju i kratke odgovore</td><td class="r">0 (nov)</td></tr>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <h2>GAMACODE: ono što modele pretvara u posao</h2>
+  <p class="sub">Model sam po sebi ne radi ništa. GAMACODE je harness koji modelu daje alate, provjere i dokaz šta je urađeno.</p>
+  <div class="grid">
+    <div class="card"><b>Alati, ne chat</b><p>SQL prema bazi, čitanje dokumenata, mejl, fajlovi, ekran. Preko 300 alata u registru, sa dozvolama po tipu akcije.</p></div>
+    <div class="card"><b>Provjera prije akcije</b><p>Svaki korak ima precheck; nepovratne akcije traže potvrdu. Model ne može „slučajno" poslati mejl ili knjižiti.</p></div>
+    <div class="card"><b>Dokaz poslije akcije</b><p>Zapis šta je urađeno, sa hashom i vremenom. Kada nešto pukne, zna se gdje — ne „model je rekao da je gotovo".</p></div>
+    <div class="card"><b>Radi lokalno</b><p>Motor i modeli na vašem serveru; podaci ne idu u tuđi oblak. Može i bez interneta.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Cijena AI posla</h2>
+  <p class="sub">AI se ne prodaje po tokenu, nego po zadatku koji nestane. Zato prvo mjerimo na vašim podacima.</p>
+  <table>
+    <tr><th>Paket</th><th>Šta ulazi</th><th class="r">Cijena</th></tr>
+    <tr><td><b>AI pilot</b></td><td>1 scenario (npr. „pročitaj račun i pripremi knjiženje"), mjerenje tačnosti, izvještaj</td><td class="r">1.500 KM</td></tr>
+    <tr><td><b>Agent u ERP-u</b></td><td>agent vezan na vaš ERP/SQL: ponude, zalihe, kupci + dokaz po akciji</td><td class="r">3.500 KM + 200 KM/mj</td></tr>
+    <tr><td><b>CUA na ekranu</b></td><td>agent koji klikće u aplikaciji koja nema API (lumi-vl-8b/27b)</td><td class="r">po projektu</td></tr>
+    <tr><td><b>Model po mjeri</b></td><td>fine-tune na vašim dokumentima/terminima, sa eval skriptom</td><td class="r">po projektu</td></tr>
+  </table>
+  <p class="note">Pilot se odbija od cijene ako se nastavi. Ako mjerenje pokaže da AI ne pomaže u tom procesu, kažemo vam to i ne prodajemo.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Dokazi, ne obećanja</h2>
+  <div class="grid">
+    <div class="card"><b>Modeli</b><p><a href="https://huggingface.co/BH-Language-AI">huggingface.co/BH-Language-AI</a> — 33 modela, 42 dataseta, otvorene licence.</p></div>
+    <div class="card"><b>Kod</b><p><a href="https://github.com/gamai-io">github.com/gamai-io</a> — 33 repozitorija: runtime, dokazi, benchmark.</p></div>
+    <div class="card"><b>Paketi</b><p><code>pip install gama-mandate</code> · <code>pip install gamai-tripwire</code> — objavljeni i instalabilni.</p></div>
+    <div class="card"><b>Tim</b><p>Isti tim stoji iza <a href="https://gamai.io">gamai.io</a> (inženjering) i ovog sajta (usluge za firme).</p></div>
+  </div>
+  <div style="margin-top:22px"><a class="btn p" href="mailto:admin@gamai.io?subject=AI%20pilot%20—%20GAMA%20BALKAN">Zatraži AI pilot</a>
+  <a class="btn s" href="/primjer.html">Vidi primjer izvještaja</a></div>
+</div></section>
+
+<section id="licence"><div class="wrap">
+  <h2>Licence i korištenje</h2>
+  <p class="sub">Modeli su otvoreni — možeš ih koristiti i u komercijalne svrhe, bez traženja dozvole. Provjeri licencu u kartici modela prije upotrebe.</p>
+  <table>
+    <tr><th>Šta</th><th>Licenca</th><th>Šta to znači</th></tr>
+    <tr><td>Modeli (BH-Language-AI)</td><td><b>Apache-2.0</b></td><td>komercijalna upotreba, izmjene i distribucija — uz zadržavanje obavještenja o licenci</td></tr>
+    <tr><td>Dataseti</td><td>Apache-2.0 ili CC-BY-4.0</td><td>CC-BY traži navođenje izvora; tačna licenca piše u kartici svakog dataseta</td></tr>
+    <tr><td>Naš kod (gamai-io)</td><td>Apache-2.0 / MIT (po repou)</td><td>vidi LICENSE u repozitoriju</td></tr>
+    <tr><td>Ovaj sajt i tekstovi</td><td>© GAMA BALKAN</td><td>tekstovi se ne kopiraju bez dozvole; podaci o modelima su javni</td></tr>
+  </table>
+  <p class="note">Nema garancije: modeli se daju „kako jesu". Za produkciju preporučujemo mjerenje na vašim podacima — to je upravo ono što radimo u pilotu.</p>
+</div></section>
+
+<section id="kontakt-ai"><div class="wrap">
+  <h2>Razgovor od 15 minuta</h2>
+  <p class="sub">Recite koji proces vas najviše košta (računi, ponude, zalihe, unos u ERP) — vratimo procjenu da li AI tu pomaže ili ne.</p>
+  <div class="contact">
+    <a href="mailto:admin@gamai.io?subject=AI%20pilot%20—%20GAMA%20BALKAN"><span class="ic">✉</span><span>admin@gamai.io<small>odgovor u toku radnog dana</small></span></a>
+    <a href="https://wa.me/38763277572?text=Zanima%20me%20AI%20pilot%20za%20firmu"><span class="ic">✆</span><span>WhatsApp<small>+387 63 277 572</small></span></a>
+    <a href="tel:+38763277572"><span class="ic">☎</span><span>Telefon<small>radnim danom 8–17</small></span></a>
+  </div>
+  <div style="margin-top:20px"><a class="btn p" href="mailto:admin@gamai.io?subject=AI%20pilot%20—%20GAMA%20BALKAN">Zatraži AI pilot</a>
+  <a class="btn s" href="/primjer.html">Vidi primjer izvještaja</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <b>GAMA BALKAN</b> · digitalne usluge za firme · dio gamAI tima ·
+  <a href="mailto:admin@gamai.io">admin@gamai.io</a> · +387 63 277 572
+  <div style="margin-top:6px">Modeli: BH-Language-AI · Kod: github.com/gamai-io · Infrastruktura: vlastita</div>
+</div></footer>
+</body>
+</html>

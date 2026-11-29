@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAMA HIFZ — besplatna aplikacija za učenje Kur'ana (offline) | GAMA BALKAN</title>
+<meta name="description" content="GAMA HIFZ je besplatna aplikacija za hifz: 114 sura, arapski tekst (Uthmani), prijevod na bosanski i engleski, audio po ajetu, bosanski TTS i lokalna provjera učenja. Bez naloga, bez praćenja, radi offline.">
+<link rel="canonical" href="https://gamabalkan.io/hifz.html">
+<meta property="og:title" content="GAMA HIFZ — besplatna aplikacija za učenje Kur'ana">
+<meta property="og:description" content="114 sura, audio, bosanski TTS, lokalna provjera učenja. Bez naloga i bez praćenja — radi na vašem računaru.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gamabalkan.io/hifz.html">
+<meta property="og:image" content="https://gamabalkan.io/og-image.png">
+<style>
+:root{--ink:#0b1220;--mut:#54627c;--line:#e3eaf1;--acc:#0f766e;--acc2:#b45309;--bg:#f4f8f7;--gold:#f5c47a}
+*{box-sizing:border-box}
+body{margin:0;font:16.5px/1.65 -apple-system,Segoe UI,Roboto,system-ui,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:9}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#0a1526,#1d4ed8);color:#fff;display:grid;place-items:center;font-weight:800}
+.brand b{font-size:17px}.brand div{font-size:12.5px;color:var(--mut)}
+nav{margin-left:auto;display:flex;gap:16px;font-size:14.5px;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none}nav a:hover,nav a.on{color:var(--ink)}
+.hero{background:
+  radial-gradient(900px 380px at 12% -20%, rgba(15,118,110,.30), transparent 60%),
+  radial-gradient(700px 320px at 88% 0%, rgba(194,112,10,.20), transparent 55%),
+  linear-gradient(160deg,#07120e 0%,#0b1c17 55%,#08130f 100%);
+  color:#eef5f2;padding:64px 0 52px}
+.eyebrow{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f5c47a;border:1px solid rgba(245,196,122,.3);background:rgba(245,196,122,.1);padding:5px 10px;border-radius:999px}
+h1{font-size:clamp(27px,4.2vw,42px);line-height:1.1;letter-spacing:-.8px;margin:16px 0 12px;color:#fff}
+.lead{color:#b7cdc6;font-size:19px;max-width:720px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:650;transition:transform .15s,box-shadow .15s}
+.btn.p{background:linear-gradient(135deg,#0f766e,#14a394);color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.3)}
+.btn.p:hover{transform:translateY(-1px)}
+.btn.s{border:1px solid rgba(255,255,255,.25);color:#e9f2ee}
+.btn.s:hover{background:rgba(255,255,255,.08)}
+section{padding:46px 0;border-top:1px solid var(--line)}
+.kicker{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);margin-bottom:10px}
+h2{font-size:clamp(21px,2.6vw,29px);letter-spacing:-.5px;margin:0 0 8px}
+.sub{color:var(--mut);max-width:760px;margin:0 0 20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff;transition:transform .16s,box-shadow .16s}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(10,20,36,.08)}
+.card b{display:block;margin-bottom:6px}
+.card p{margin:0;color:var(--mut);font-size:14.6px}
+pre{background:#0b131c;color:#dfe9f5;border-radius:12px;padding:14px;overflow:auto;font-size:13px}
+code{background:#f1f5f9;border:1px solid var(--line);padding:1px 5px;border-radius:5px;font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:14.6px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{background:#f2f7f6;font-weight:650}
+.note{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--mut);font-size:14.5px}
+a{color:#0b5cff}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mut);font-size:13.6px}
+.contact{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:16px}
+.contact a{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:600}
+.contact a:hover{border-color:#cfe3df;background:#f7fbfa}
+.contact .ic{width:34px;height:34px;border-radius:9px;background:#e9f5f2;color:#0f766e;display:grid;place-items:center}
+.contact small{display:block;font-weight:400;color:var(--mut);font-size:12.5px}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo">GB</div>
+  <div class="brand"><b>GAMA BALKAN</b><div>digitalne usluge za firme · dio gamAI tima</div></div>
+  <nav>
+    <a href="/#usluge">Usluge</a>
+    <a href="/ai.html">AI modeli</a>
+    <a href="/hifz.html" class="on">HIFZ</a>
+    <a href="/primjer.html">Primjer</a>
+    <a href="mailto:admin@gamai.io">Kontakt</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="eyebrow">besplatno · bez naloga · radi offline</span>
+  <h1>GAMA HIFZ — učenje Kur'ana bez naloga, bez ključeva i bez praćenja</h1>
+  <p class="lead">Mala aplikacija za <b>hifz</b> koja radi na običnom serveru ili starom laptopu: 114 sura sa arapskim
+  tekstom (Uthmani), prijevodom na bosanski i engleski, audiom po ajetu, bosanskim glasom (TTS) i <b>provjerom učenja</b>
+  koja sluša šta ste izgovorili — lokalno, bez slanja snimka bilo gdje.</p>
+  <div class="cta">
+    <a class="btn p" href="/hifz/">Otvori aplikaciju</a>
+    <a class="btn s" href="#start">Kako pokrenuti</a>
+    <a class="btn s" href="https://github.com/renatoschust-dot/gama-hifz">Izvorni kod</a>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <div class="kicker">Šta radi</div>
+  <h2>Šest stvari koje stvarno rade</h2>
+  <div class="grid">
+    <div class="card"><b>114 sura · 6.236 ajeta</b><p>Arapski (Uthmani) sa prijevodom na bosanski i engleski, u lokalnoj bazi.</p></div>
+    <div class="card"><b>Audio po ajetu</b><p>Alafasy i Husary; može se unaprijed skinuti pa reprodukcija radi potpuno offline.</p></div>
+    <div class="card"><b>Bosanski glas</b><p>Tri motora sa automatskim prebacivanjem: Google Cloud TTS → Gemini TTS → edge-tts (besplatno).</p></div>
+    <div class="card"><b>Provjera učenja</b><p>faster-whisper radi lokalno na CPU-u (int8). Uporedi izgovor sa tekstom — snimak ne izlazi iz računara.</p></div>
+    <div class="card"><b>Pretraga</b><p>Traži po bosanskom, engleskom i arapskom tekstu kroz sve sure i ajete.</p></div>
+    <div class="card"><b>Radi na telefonu</b><p>Jedan link otvara cijelu aplikaciju; može se dodati na početni ekran kao aplikacija.</p></div>
+  </div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <div class="kicker">Pokretanje</div>
+  <h2>Deset minuta do svoje kopije</h2>
+  <p class="sub">Aplikacija je mala i samostalna: nema naloga, nema pretplate, nema tuđeg oblaka.</p>
+<pre>git clone https://github.com/renatoschust-dot/gama-hifz &amp;&amp; cd gama-hifz
+python3 -m pip install -r requirements.txt
+
+python3 tools/build_db.py          # pravi hifz.db iz javnih izvora (bez ključeva)
+bash tools/install_model.sh        # skida besplatni ASR model (arapski, int8)
+
+# opciono: snimi audio i TTS lokalno da poslije radi 100% offline
+python3 tools/prefetch_media.py --reciters alafasy,husary --tts --tts-engine auto --workers 6
+
+python3 app.py                     # → http://127.0.0.1:8085</pre>
+  <p class="note">Kao servis: priloženi <code>hifz.service</code> uz systemd. Podešavanja idu kroz env:
+  <code>HIFZ_PORT</code>, <code>HIFZ_TTS_ENGINE</code>, opciono <code>HIFZ_MOTOR_URL</code> za kratak „savjet"
+  sa bilo kojeg OpenAI-kompatibilnog endpointa (npr. lokalni model).</p>
+</div></section>
+
+<section id="support"><div class="wrap">
+  <div class="kicker">Podrška</div>
+  <h2>Podrži projekat</h2>
+  <p class="sub">Aplikacija je besplatna i ostaje besplatna. Novac ide na hosting, audio saobraćaj i modele za provjeru učenja —
+  ništa se ne zaključava iza pretplate.</p>
+  <div class="contact">
+    <a href="mailto:admin@gamai.io?subject=HIFZ%20podr%C5%A1ka"><span class="ic">✉</span><span>admin@gamai.io<small>dogovor za sponzorstvo ili donaciju</small></span></a>
+    <a href="https://github.com/renatoschust-dot/gama-hifz"><span class="ic">★</span><span>GitHub<small>zvjezdica pomaže da ga ljudi nađu</small></span></a>
+    <a href="/hifz/"><span class="ic">▶</span><span>Otvori aplikaciju<small>probaj prije nego što podržiš</small></span></a>
+  </div>
+  <p class="note">Ako želiš donirati uplatom na račun ili karticom, javi se mejlom — poslat ću podatke i potvrdu.
+  Ne tražimo podatke o korisnicima i ne ugrađujemo reklame.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="kicker">Zašto je javno</div>
+  <h2>Kod je otvoren, audio ne izlazi iz računara</h2>
+  <p class="sub">Vjerska praksa ne bi trebala tražiti korisnički račun, pretplatu ni trag o podacima. Aplikacija je dovoljno mala
+  da radi na opremi koju već imaš, a kod je javan pa svako može provjeriti šta se dešava sa snimkom: prepisuje se lokalno i
+  nikad se ne šalje.</p>
+  <p class="note">Kod: <a href="https://github.com/renatoschust-dot/gama-hifz">github.com/renatoschust-dot/gama-hifz</a> ·
+  MIT licenca · dio gamAI open-source kompleta (33 javna repozitorija).</p>
+</div></section>
+
+<footer><div class="wrap">
+  <b>GAMA BALKAN</b> · digitalne usluge za firme · dio gamAI tima ·
+  <a href="mailto:admin@gamai.io">admin@gamai.io</a> · +387 63 277 572
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAMA BALKAN — digitalne usluge za firme: ERP, računi, servis, knjigovodstvo, AI agenti</title>
+
+<!-- SEO -->
+<meta name="description" content="GAMA BALKAN digitalizuje poslovanje firmi u BiH: automatska obrada ulaznih računa, radni nalozi za terenske majstore, ERP implementacija, podrška knjigovodstvu i AI agenti. Bez skrivenih sati, sve na vlastitoj infrastrukturi.">
+<link rel="canonical" href="https://gamabalkan.io/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gamabalkan.io/">
+<meta property="og:title" content="GAMA BALKAN — digitalne usluge za firme u BiH">
+<meta property="og:description" content="Automatska obrada računa, radni nalozi, ERP, AI agenti. Jedno rješenje, vlastita infrastruktura, dokazi umjesto obećanja.">
+<meta property="og:image" content="https://gamabalkan.io/og-image.png">
+<meta property="og:locale" content="bs_BA">
+<meta property="og:site_name" content="GAMA BALKAN">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GAMA BALKAN — digitalne usluge za firme u BiH">
+<meta name="twitter:description" content="Automatska obrada računa, radni nalozi, ERP, AI agenti. Jedno rješenje, vlastita infrastruktura, dokazi umjesto obećanja.">
+<meta name="twitter:image" content="https://gamabalkan.io/og-image.png">
+
+<!-- JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://gamabalkan.io/#organization",
+      "name": "GAMA BALKAN",
+      "url": "https://gamabalkan.io/",
+      "logo": "https://gamabalkan.io/og-image.png",
+      "email": "info@gamabalkan.io",
+      "areaServed": {
+        "@type": "Country",
+        "identifier": "BA"
+      },
+      "description": "Digitalne usluge za firme u Bosni i Hercegovini: ERP, obrada računa, radni nalozi, AI agenti."
+    },
+    {
+      "@type": "Service",
+      "@id": "https://gamabalkan.io/#service",
+      "name": "Digitalizacija poslovanja za firme u BiH",
+      "provider": {"@id": "https://gamabalkan.io/#organization"},
+      "areaServed": {
+        "@type": "Country",
+        "identifier": "BA"
+      },
+      "description": "Automatska obrada ulaznih računa, radni nalozi za servisne firme, ERP implementacija, podrška knjigovodstvu, AI agenti koji rade u vašem sistemu.",
+      "priceRange": "50 KM – 150 KM/mj",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Paketi usluga",
+        "itemListElement": [
+          {"@type": "Offer", "name": "Računi", "price": "50", "priceCurrency": "BAM", "description": "OCR obrada ulaznih računa, PDV provjera, arhiva sa vremenskim žigovima."},
+          {"@type": "Offer", "name": "Servis", "price": "90", "priceCurrency": "BAM", "description": "Radni nalozi, potpis klijenta na terenu, historija mašina."},
+          {"@type": "Offer", "name": "Komplet", "price": "150", "priceCurrency": "BAM", "description": "Računi + servis + knjigovodstvo + prijem + dokazi."}
+        ]
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{--ink:#0a1320;--mut:#54627c;--line:#e3eaf1;--acc:#0f766e;--acc2:#b45309;--bg:#f4f8f7;--ok:#0a6b3c;--teal:#0f766e;--sand:#fdf7ea}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,system-ui,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:9}
+.bar{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--acc),#6aa2ff);color:#fff;display:grid;place-items:center;font-weight:800}
+.brand b{font-size:17px;letter-spacing:-.2px}
+.brand div{font-size:12.5px;color:var(--mut)}
+nav{margin-left:auto;display:flex;gap:18px;font-size:14.5px}
+nav a{color:var(--mut);text-decoration:none}
+nav a:hover{color:var(--ink)}
+nav a.cta-nav{background:var(--acc);color:#fff;padding:7px 14px;border-radius:8px;font-weight:650}
+nav a.cta-nav:hover{background:#0048cc}
+.hero{position:relative;padding:60px 0 44px;background:
+   radial-gradient(900px 380px at 12% -10%, #e6f4f1 0%, rgba(230,244,241,0) 60%),
+   radial-gradient(700px 320px at 88% 0%, #fdf1dc 0%, rgba(253,241,220,0) 55%),
+   linear-gradient(180deg,#fbfdfc,#fff)}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;
+   background-image:radial-gradient(#dbe7ea 1px, transparent 1px);background-size:22px 22px;opacity:.35;mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.hero .wrap{position:relative}
+.hstats{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px}
+.hstat{min-width:130px}
+.hstat b{display:block;font-size:26px;letter-spacing:-.6px;color:var(--acc)}
+.hstat span{color:var(--mut);font-size:13px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;letter-spacing:-.8px;margin:0 0 16px}
+.lead{font-size:19px;color:var(--mut);max-width:720px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:13px 22px;border-radius:11px;text-decoration:none;font-weight:650}
+.btn.p{background:linear-gradient(135deg,#0f766e,#14a394);color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.22)}
+.btn.p:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(15,118,110,.28)}
+.btn{transition:transform .15s ease,box-shadow .15s ease}
+.btn.s{border:1px solid var(--line);color:var(--ink)}
+.btn.mail{border:1px solid var(--acc);color:var(--acc)}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.4px;margin:0 0 8px;position:relative;padding-top:10px}
+h2:before{content:"";position:absolute;top:0;left:0;width:44px;height:3px;border-radius:3px;
+   background:linear-gradient(90deg,var(--teal),#f0b969)}
+.sub{color:var(--mut);max-width:760px;margin:0 0 22px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;
+   transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.card:hover{transform:translateY(-2px);border-color:#cfe3df;box-shadow:0 12px 26px rgba(15,118,110,.08)}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--mut);font-size:14.6px}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.35px;text-transform:uppercase;
+   color:#0b5b55;background:#e3f5f1;padding:5px 10px;border-radius:999px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:11px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-weight:650}
+td.r,th.r{text-align:right;white-space:nowrap}
+.two{display:grid;gap:26px;grid-template-columns:1.15fr .85fr}
+pre{background:#0f1216;color:#e9eef7;border-radius:12px;padding:14px;overflow:auto;font-size:13px}
+code{background:var(--bg);padding:1px 5px;border-radius:5px;font-size:13.5px}
+.repo{border-left:3px solid var(--acc);padding:6px 0 6px 12px;margin:12px 0}
+.repo b{font-family:ui-monospace,monospace;font-size:14px}
+.repo p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#eaf5ee;color:var(--ok);font-size:12.5px;font-weight:650}
+.note{background:var(--bg);border-radius:12px;padding:14px 16px;color:var(--mut);font-size:14.5px}
+/* --- form --- */
+.form-grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.form-grid .span2{grid-column:1/-1}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px;letter-spacing:.1px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 13px;font:15px/1.5 inherit;color:var(--ink);background:#fff;transition:border-color .15s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--acc)}
+.field textarea{resize:vertical;min-height:106px}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn-wa{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:11px;text-decoration:none;font-weight:650;font-size:15px;background:#25d366;color:#fff;border:none;cursor:pointer}
+.btn-wa svg{flex-shrink:0}
+.btn-send{padding:12px 24px;border-radius:11px;font-weight:650;font-size:15px;background:var(--acc);color:#fff;border:none;cursor:pointer}
+.btn-send:hover{background:#0048cc}
+/* --- faq --- */
+.faq-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+details{border:1px solid var(--line);border-radius:12px;background:#fff}
+details summary{padding:14px 16px;cursor:pointer;font-weight:650;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:20px;color:var(--acc);flex-shrink:0;line-height:1}
+details[open] summary::after{content:"−"}
+details .faq-body{padding:0 16px 14px;color:var(--mut);font-size:14.8px;line-height:1.65}
+/* --- footer --- */
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--mut);font-size:13.6px}
+.footer-inner{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-start;justify-content:space-between}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a{color:var(--mut);text-decoration:none;font-size:13px}
+.footer-links a:hover{color:var(--ink)}
+@media(max-width:760px){.two{grid-template-columns:1fr}nav{display:none}.form-grid{grid-template-columns:1fr}.form-grid .span2{grid-column:1}}
+
+.hero2{display:grid;gap:34px;grid-template-columns:1.15fr .85fr;align-items:center}
+@media (max-width:860px){.hero2{grid-template-columns:1fr}}
+.mock{border:1px solid #dbe6e3;border-radius:16px;background:#fff;box-shadow:0 18px 40px rgba(15,118,110,.10);overflow:hidden}
+.mock .mh{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f3f8f7;border-bottom:1px solid #e3ecea;font-size:12.5px;color:#54627c}
+.mock .dot{width:9px;height:9px;border-radius:50%}
+.mock table{width:100%;border-collapse:collapse;font-size:13px}
+.mock td{padding:9px 12px;border-bottom:1px solid #eef3f2}
+.mock .ok{color:#0a6b3c;font-weight:700}
+.mock .bad{color:#b42318;font-weight:700}
+.mock .mf{padding:10px 14px;background:#0f1720;color:#cfe7e2;font-size:11.5px;font-family:ui-monospace,monospace}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px;padding-top:18px;border-top:1px dashed rgba(255,255,255,.18);color:#a9b8d0;font-size:13px}
+.trust b{display:block;color:#f5c47a;font-size:19px;letter-spacing:-.3px;margin-bottom:2px}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));counter-reset:st}
+.stepc{position:relative;border:1px solid var(--line);border-radius:14px;padding:18px 16px 16px;background:#fff}
+.stepc:before{counter-increment:st;content:counter(st);position:absolute;top:-12px;left:16px;width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(135deg,#0f766e,#14a394);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.fab{position:fixed;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;background:#0f766e;color:#fff;text-decoration:none;
+  padding:12px 16px;border-radius:999px;font-weight:650;box-shadow:0 10px 26px rgba(15,118,110,.32);z-index:20}
+.fab:hover{transform:translateY(-1px)}
+@media (max-width:600px){.fab{padding:12px 14px;font-size:14px}}
+
+
+/* ===== DESIGN V3 (2026-11-29): navy + amber, profesionalni izgled ===== */
+:root{--ink:#0a1424;--mut:#5b6a83;--line:#e2e8f2;--acc:#1d4ed8;--acc2:#c2700a;--bg:#f6f8fc;--navy:#0a1526}
+body{font:16.5px/1.66 -apple-system,Segoe UI,Roboto,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1{letter-spacing:-1.2px;font-weight:800}
+h2{letter-spacing:-.7px;font-weight:780}
+h2:before{display:none}
+.kicker{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);margin-bottom:10px}
+.hero{background:
+   radial-gradient(1000px 420px at 15% -20%, rgba(29,78,216,.35), transparent 60%),
+   radial-gradient(800px 380px at 85% 10%, rgba(194,112,10,.22), transparent 55%),
+   linear-gradient(160deg,#08111f 0%,#0d1b30 55%,#0a1526 100%);
+   color:#eef3fb;padding:74px 0 64px}
+.hero:before{background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:46px 46px;opacity:.5;mask-image:radial-gradient(60% 60% at 40% 20%,#000,transparent)}
+.hero h1{color:#fff}
+.hero .lead{color:#b9c7dd;font-size:19.5px}
+.tag{background:rgba(194,112,10,.16);color:#f5c47a;border:1px solid rgba(245,196,122,.28)}
+.btn.p{background:linear-gradient(135deg,#1d4ed8,#3b82f6);box-shadow:0 10px 24px rgba(29,78,216,.32)}
+.btn.p:hover{box-shadow:0 14px 30px rgba(29,78,216,.42)}
+.btn.mail{border:1px solid rgba(245,196,122,.5);color:#f5c47a}
+.btn.mail:hover{background:rgba(245,196,122,.12)}
+.hero .btn.s{border:1px solid rgba(255,255,255,.28);color:#e8effb}
+.hero .btn.s:hover{background:rgba(255,255,255,.08)}
+.trust{border-top:1px dashed rgba(255,255,255,.18);color:#a9b8d0}
+.trust b{color:#f5c47a}
+.mock{background:#0e1b2e;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.mock .mh{background:#111f34;border-bottom:1px solid rgba(255,255,255,.1);color:#9fb0c9}
+.mock td{border-bottom:1px solid rgba(255,255,255,.08);color:#dbe6f5}
+.mock .ok{color:#4ade80}.mock .bad{color:#fca5a5}
+.mock .mf{background:#060d18;color:#7fd6c4}
+header{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
+.logo{background:linear-gradient(135deg,#0a1526,#1d4ed8)}
+section{padding:56px 0}
+.card{border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(10,20,36,.04)}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(10,20,36,.10);border-color:#cfdcef}
+.card h3{letter-spacing:-.2px}
+.tag2,.card .tag{background:#eef3ff;color:#1d4ed8}
+table th{background:#f2f6fd}
+.stepc{border-color:var(--line)}
+.stepc:before{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}
+.fab{background:#0a1526;box-shadow:0 12px 30px rgba(10,20,36,.35)}
+footer{background:#f6f8fc}
+.hero .wrap{position:relative;z-index:1}
+
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo">GB</div>
+  <div class="brand"><b>GAMA BALKAN</b><div>digitalne usluge za firme</div></div>
+  <nav><a href="#usluge">Usluge</a><a href="/ai.html">AI modeli</a><a href="/hifz.html">HIFZ</a><a href="#dokazi">Dokazi</a><a href="#tehnologija">Tehnologija</a><a href="#cijena">Cijena</a><a href="#faq">FAQ</a><a href="#kontakt" class="cta-nav">Zatraži ponudu</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="hero2">
+    <div>
+      <span class="tag">ERP · računi · servis · knjigovodstvo · AI agenti</span>
+      <h1>Poslovanje firme u jednom sistemu — od ulaznog računa do potpisa klijenta na terenu</h1>
+      <p class="lead">Digitalizujemo ono što vas stvarno košta vremena: račune koji se kucaju ručno, majstore koji rade po papiru,
+      knjigovodstvo koje juri dokumente i telefone koje niko ne stigne da javi. Sve sa dokazom — svaki dokument ima otisak
+      i vremenski žig, pa se zna šta je urađeno i kada.</p>
+      <div class="cta">
+        <a class="btn p" href="#usluge">Šta radimo</a>
+        <a class="btn s" href="#dokazi">Naši dokazi</a>
+        <a class="btn mail" href="mailto:info@gamabalkan.io?subject=GAMA%20BALKAN%20—%20razgovor">Zakaži razgovor</a>
+      </div>
+      <div class="trust">
+        <span><b>7</b> usluga</span>
+        <span><b>33</b> AI modela</span>
+        <span><b>5</b> dana uvođenje</span>
+        <span><b>90%</b> ili povrat</span>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mh"><span class="dot" style="background:#f97066"></span><span class="dot" style="background:#fdb022"></span>
+        <span class="dot" style="background:#12b76a"></span><span style="margin-left:8px">ulazni računi · novembar 2026</span></div>
+      <table>
+        <tr><td>Dobavljač A · 2026-0417</td><td class="ok">OK</td></tr>
+        <tr><td>Testni servis · 2026-0418</td><td class="bad">PDV 290 ≠ 170</td></tr>
+        <tr><td>Dobavljač A · 2026-0417</td><td class="bad">duplikat</td></tr>
+        <tr><td>Dobavljač B · 2026-0419</td><td class="ok">OK</td></tr>
+      </table>
+      <div class="mf">sha256 6f1c0a9d… · RFC 3161 žig · lanac OK</div>
+    </div>
+  </div>
+</div></div>
+
+<section id="usluge"><div class="wrap">
+  <div class="kicker">Usluge</div>
+  <h2>Sedam usluga, jedan sistem</h2>
+  <p class="sub">Ne prodajemo „digitalnu transformaciju". Uzimamo konkretan posao, automatizujemo ga i mjerimo koliko sati nestane.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">1 · računi</span><h3>Ulazni računi i dokumenti</h3>
+      <p>Račun dođe na mejl ili se skenira — sistem ga pročita (PDF ili sken, bosanski/hrvatski/engleski), provjeri PDV 17%, zbir i IBAN, prepozna duplikat i overi vremenskim žigom.</p>
+      <ul><li>OCR + izvlačenje polja</li><li>PDV, zbir, IBAN, duplikati</li><li>mjesečni PDF izvještaj za knjigovodstvo</li><li>CSV izvoz</li></ul></div>
+
+    <div class="card"><span class="tag">2 · servis</span><h3>Radni nalozi i majstori</h3>
+      <p>Dispečer dodijeli posao, majstor dobije nalog na telefon, klijent potpiše na ekranu. Kad se nalog zatvori, u sistemu ostaje dokaz: ko, gdje, kada, šta je zamijenjeno.</p>
+      <ul><li>raspored i dodjela</li><li>potpis klijenta na terenu</li><li>historija po mašini i kupcu</li><li>podsjetnici za redovni servis</li></ul></div>
+
+    <div class="card"><span class="tag">3 · erp</span><h3>ERP i poslovni softver</h3>
+      <p>Uvodimo, povezujemo i popravljamo ERP: šifarnici, cijene, dokumenti, izvještaji, integracije sa web shopom i bankom. Radimo i migracije sa starih baza.</p>
+      <ul><li>implementacija i migracije</li><li>API i integracije</li><li>izvještaji po mjeri</li><li>obuka zaposlenih</li></ul></div>
+
+    <div class="card"><span class="tag">4 · knjigovodstvo</span><h3>Podrška knjigovodstvu</h3>
+      <p>Knjigovođa ne juri dokumente: dobija mjesečni paket — sve ulazne račune, listu problema (pogrešan PDV, duplikat, neispravan IBAN) i izvoz u format koji njegov program prima.</p>
+      <ul><li>mjesečni paket dokumenata</li><li>lista problema prije knjiženja</li><li>izvoz u CSV / XML</li><li>arhiva sa žigovima</li></ul></div>
+
+    <div class="card"><span class="tag">5 · prijem</span><h3>Sekretarica i prijem poziva</h3>
+      <p>Mejl i WhatsApp upiti se primaju i razvrstavaju automatski, zakazivanje ide u kalendar, a hitno se prosljeđuje čovjeku. Bez izgubljenih upita u sezoni.</p>
+      <ul><li>automatski odgovori na česta pitanja</li><li>zakazivanje i podsjetnici</li><li>prosljeđivanje hitnog</li><li>dnevni pregled upita</li></ul></div>
+
+    <div class="card"><span class="tag">6 · dokazi</span><h3>Dokumentni dokazi i revizija</h3>
+      <p>Za tendere, ugovore i isporuke: svaki dokument dobije SHA-256 otisak i RFC 3161 vremenski žig, a zapisi se vežu u lanac. Provjera radi offline, bilo kad, bez nas.</p>
+      <ul><li>vremenski žig (RFC 3161)</li><li>hash lanac zapisa</li><li>provjera skenerom (QR)</li><li>izvještaj za reviziju</li></ul></div>
+
+    <div class="card"><span class="tag">7 · agenti</span><h3>AI agenti koji rade u sistemu</h3>
+      <p>Ne chat-bot: agent koji uzme zadatak, izvrši ga u vašem ERP-u i ostavi dokaz šta je uradio — sa provjerom prije nego što nešto promijeni.</p>
+      <ul><li>ponude i upiti iz mejla</li><li>provjera podataka prije upisa</li><li>dnevni izvještaj šta je urađeno</li><li>sve lokalno ili na vašem serveru</li></ul></div>
+  </div>
+</div></section>
+
+<section id="dokazi"><div class="wrap two">
+  <div>
+    <div class="kicker">Dokazi</div>
+  <h2>Dokazi, ne obećanja</h2>
+    <p class="sub">Kod koji stoji za ovim uslugama je javan. Možete ga otvoriti i provjeriti prije nego što nam date ijedan račun.</p>
+    <div class="repo"><b>floor-copilot</b><p>Ulazni računi sa provjerom: OCR, PDV, IBAN, duplikati, vremenski žig. Osnova usluge „računi".</p></div>
+    <div class="repo"><b>polyscope</b><p>Deterministička identifikacija sadržaja dokaza (container / jezik) — bez nagađanja.</p></div>
+    <div class="repo"><b>risk-calib</b><p>Kalibracija rizika za agente: testovima dokazano ponašanje, ne marketing.</p></div>
+    <div class="repo"><b>dag</b><p>Deterministički „risk trunk" i razgranavanje zadataka — osnova za agente koji rade u produkciji.</p></div>
+    <div class="repo"><b>gama-lumi-bench</b><p>Pošten benchmark modela (TTFT, lažni uspjeh, deterministička zaštita) — znamo šta modeli stvarno mogu.</p></div>
+    <div class="repo"><b>gama-skills</b><p>35 gotovih veština za automatizaciju rada na računaru (ekran, klik, dokumenti, provjere).</p></div>
+    <p style="margin:14px 0 0"><a href="/primjer.html"><b>Pogledaj primjer izvještaja →</b></a> <span style="color:#5a6472">(demo podaci, izmišljeni dobavljači)</span></p>
+    <p class="note">Sve se razvija neprekidno: harness, modeli i alati se ažuriraju svakodnevno, a svaka tvrdnja u ponudi ima test ili mjerenje iza sebe.</p>
+  </div>
+  <div>
+    <h2>Kako izgleda uvodno mjerenje</h2>
+    <p class="sub">Prije bilo kakve obaveze, mjerimo na vašim dokumentima.</p>
+    <table>
+      <tr><th>Korak</th><th>Trajanje</th></tr>
+      <tr><td>Razgovor + 10 vaših računa/skica</td><td>1 h</td></tr>
+      <tr><td>Mjerenje: koliko se polja pročita tačno, koliko problema se nađe</td><td>1–2 dana</td></tr>
+      <tr><td>Nalaz: sati koje gubite + predlog obima</td><td>1 strana</td></tr>
+      <tr><td>Pilot na jednoj funkciji</td><td>1–2 nedjelje</td></tr>
+    </table>
+    <p class="note" style="margin-top:16px">Mjerenje je besplatno za prve tri firme mjesečno; tražimo samo dokumente koje ionako šaljete knjigovodstvu.</p>
+  </div>
+</div></section>
+
+<section id="tehnologija"><div class="wrap two">
+  <div>
+    <h2>Tehnologija koju ne morate vidjeti</h2>
+    <p class="sub">Sve radi na vašem serveru ili na našem — bez zavisnosti od tuđih oblaka, bez slanja dokumenata trećim stranama.</p>
+    <ul style="color:var(--mut);font-size:15px;line-height:1.85">
+      <li>OCR lokalno (tesseract, bos/he/en) — dokument ne napušta sistem</li>
+      <li>Vremenski žig preko javnog TSA (FreeTSA), provjerljiv sa <code>openssl ts -verify</code></li>
+      <li>Hash lanac u bazi: mijenjanje starog zapisa se detektuje</li>
+      <li>Provjera dokumenta skenerom: QR vodi na <code>/verify?id=…</code></li>
+      <li>Modeli: lokalni (na vašem GPU) ili partnerski, po potrebi</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Primjer: jedan račun</h2>
+<pre>racun_2026-0418.pdf
+  ├ OCR / tekst         → 4 polja pronađena
+  ├ PDV 17%             → očekivano 170.00
+  ├ na računu           → 290.00   ⚠ PROBLEM
+  ├ IBAN                → validan (DE89…3000)
+  ├ SHA-256             → 39f9451b9f54c4a8…
+  └ vremenski žig       → Granted, 27.11.2026 22:24 GMT</pre>
+    <p class="note">Ovako izgleda nalaz koji knjigovođa dobije: ne „pročitano", nego „ovdje je greška i evo dokaza kad je uočena".</p>
+  </div>
+</div></section>
+
+<section id="uvodjenje"><div class="wrap">
+  <h2>Kako uvodimo — 5 koraka, 5 radnih dana</h2>
+  <p class="sub">Bez "digitalne transformacije": mjerimo na vašim dokumentima, pa tek onda uvodimo.</p>
+  <div class="grid">
+    <div class="card"><b>1. Razgovor (30 min)</b><p>Pogledamo 10 vaših računa i kažemo šta se može automatizovati, a šta ne.</p></div>
+    <div class="card"><b>2. Mjerenje (1–2 dana)</b><p>Pustimo 50 vaših računa kroz sistem i izmjerimo tačnost polja. Dobijate broj, ne obećanje.</p></div>
+    <div class="card"><b>3. Nalaz (1 strana)</b><p>Koliko sati mjesečno gubite, koliko problema sistem nađe, i šta predlažemo.</p></div>
+    <div class="card"><b>4. Uvođenje (3–5 dana)</b><p>Instalacija, mejl ingest, podešavanje na vaše dobavljače, CSV profil za vaš knjigovodstveni program.</p></div>
+    <div class="card"><b>5. Obuka (1 h)</b><p>Knjigovodstvo dobija izvještaj i listu problema; vi dobijate pregled bez tabli.</p></div>
+  </div>
+  <p class="note">Mjerenje i nalaz su besplatni za prve tri firme mjesečno. Ako mjerenje pokaže da vam ne štedimo najmanje 3 sata mjesečno, kažemo vam to i ne prodajemo dalje.</p>
+</div></section>
+
+<section id="garancija"><div class="wrap two">
+  <div>
+    <h2>Garancija i odgovornost</h2>
+    <p class="sub">Pitanje "šta ako pogriješi" je prvo koje knjigovođa postavi. Zato je odgovor mjerljiv.</p>
+    <ul style="color:var(--mut);font-size:15px;line-height:1.85">
+      <li><b>Mjerenje prije plaćanja:</b> tačnost ključnih polja (broj računa, PDV ID, osnovica, PDV, ukupno) na 50 vaših računa.</li>
+      <li><b>Garancija:</b> ako tačnost bude ispod <b>90%</b>, vraćamo uvođenje u cijelosti.</li>
+      <li><b>Nijedan račun se ne knjiži automatski:</b> sistem predlaže, knjigovođa potvrđuje. Sporna polja su označena.</li>
+      <li><b>Provjere hvataju greške dobavljača:</b> PDV koji nije 17%, zbir koji ne izlazi, duplikat, neispravan IBAN.</li>
+      <li><b>Dokaz:</b> svaki dokument dobija SHA-256 i vremenski žig — zna se šta je primljeno i kada.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Vaši podaci i izlaz</h2>
+    <p class="sub">Bez zaključavanja: podaci su vaši, izvoz je uvijek moguć, otkaz je mjesečni.</p>
+    <table>
+      <tr><th>Pitanje</th><th>Odgovor</th></tr>
+      <tr><td>Gdje su podaci?</td><td>Na vašem serveru ili na našem u BiH — po dogovoru. Ne idu u tuđe oblake.</td></tr>
+      <tr><td>Backup?</td><td>Dnevni backup baze i dokumenata; test povrata radimo pri uvođenju.</td></tr>
+      <tr><td>Ko ima pristup?</td><td>Vi i osoba koju ovlastite. Mi pristupamo samo uz vašu dozvolu.</td></tr>
+      <tr><td>Izvoz?</td><td>CSV + kopija baze + PDF izvještaji, u svakom trenutku, bez naplate.</td></tr>
+      <tr><td>Otkaz?</td><td>Mjesečno, bez penala. Podaci se brišu 30 dana nakon otkaza, uz vašu potvrdu.</td></tr>
+    </table>
+    <p class="note">Ako inspektor traži dokument: izvoz sa žigom i provjera hasha rade offline, bez nas.</p>
+  </div>
+</div></section>
+
+<section id="usteda"><div class="wrap">
+  <h2>Koliko sati se stvarno uštedi</h2>
+  <p class="sub">Računica za firmu sa 50 ulaznih računa mjesečno, mjerena na ručnom radu (unos + provjera PDV-a + traženje duplikata).</p>
+  <table>
+    <tr><th>Posao</th><th class="r">Ručno</th><th class="r">Sa sistemom</th><th class="r">Razlika</th></tr>
+    <tr><td>Unos i provjera 50 računa (6 min/račun)</td><td class="r">5 h</td><td class="r">0,5 h</td><td class="r">−4,5 h</td></tr>
+    <tr><td>Traženje duplikata i grešaka u PDV-u</td><td class="r">1,5 h</td><td class="r">0,2 h</td><td class="r">−1,3 h</td></tr>
+    <tr><td>Priprema za knjigovodstvo (izvoz, PDF)</td><td class="r">1 h</td><td class="r">0,1 h</td><td class="r">−0,9 h</td></tr>
+    <tr><td><b>Ukupno mjesečno</b></td><td class="r"><b>7,5 h</b></td><td class="r"><b>0,8 h</b></td><td class="r"><b>−6,7 h</b></td></tr>
+  </table>
+  <p class="note">Na 15 KM/h to je ~100 KM mjesečno, uz pretplatu od 50 KM. Ako je vaš sat skuplji, ušteda je veća — ako je jeftiniji, recite, pa ćemo vam reći da vam se ne isplati.</p>
+</div></section>
+
+<section id="ai"><div class="wrap">
+  <h2>Naši bosanski AI modeli</h2>
+  <p class="sub">GAMA BALKAN je poslovni dio gamAI tima. Modele treniramo i objavljujemo pod BH-Language-AI —
+  33 modela i 42 dataseta, uključujući <b>CUA</b> modele koji vide ekran i klikću u aplikacijama
+  (74,5% grounding na 27B, 70,8% na 8B).</p>
+  <div class="grid">
+    <div class="card"><b>CUA agent</b><p>Radi u ERP-u ili aplikaciji koja nema API: gleda ekran, klikće, unosi.</p></div>
+    <div class="card"><b>Tool-calling agent</b><p>SQL, mejl, dokumenti — 9B model sa dokazom po akciji.</p></div>
+    <div class="card"><b>Bez interneta</b><p>Modeli i motor na vašem serveru; podaci ne idu van.</p></div>
+  </div>
+  <p style="margin:16px 0 0"><a href="/ai.html"><b>Svi modeli, cijene i dokazi →</b></a></p>
+</div></section>
+
+<section id="cijena"><div class="wrap">
+  <div class="kicker">Cijene</div>
+  <h2>Cijena</h2>
+  <p class="sub">Fiksno uvođenje + mjesečna pretplata. Bez skrivenih sati.</p>
+  <table>
+    <tr><th>Paket</th><th>Za koga</th><th>Šta uključuje</th><th class="r">Uvođenje</th><th class="r">Mjesečno</th></tr>
+    <tr><td><b>Računi</b></td><td>do 100 računa/mj</td><td>OCR, PDV/IBAN/duplikati, mjesečni PDF, CSV, arhiva sa žigovima</td><td class="r">300 KM</td><td class="r">50 KM</td></tr>
+    <tr><td><b>Servis</b></td><td>do 300 računa/mj + 10 majstora</td><td>radni nalozi, potpis klijenta, historija mašina, podsjetnici</td><td class="r">500 KM</td><td class="r">90 KM</td></tr>
+    <tr><td><b>Komplet</b></td><td>neograničeno (fer korištenje)</td><td>računi + servis + knjigovodstvo + prijem + dokazi</td><td class="r">800 KM</td><td class="r">150 KM</td></tr>
+    <tr><td><b>ERP/agent po mjeri</b></td><td>integracije i automatizacija</td><td>procjena nakon mjerenja; rad po fazama</td><td class="r">po projektu</td><td class="r">—</td></tr>
+  </table>
+  <p class="note" style="margin-top:14px"><b>Nije uključeno:</b> fiskalizacija, e-faktura (UBL/eSLOG), rukopis na skenovima, integracija sa ERP-om dublja od CSV izvoza, 24/7 SLA. Preko limita: 0,30 KM po računu.<br>Cijene bez PDV-a. Uvođenje uključuje podešavanje na vašim dokumentima i 1 h obuke. Otkaz bilo kad, bez penala — podaci ostaju vaši (izvoz u jednom danu).</p>
+  <div class="cta"><a class="btn p" href="mailto:info@gamabalkan.io?subject=GAMA%20BALKAN%20—%20mjerenje%20na%20na%C5%A1im%20ra%C4%8Dunima">Zatraži besplatno mjerenje</a>
+  <a class="btn s" href="#usluge">Vidi usluge</a></div>
+</div></section>
+
+<section id="kontakt"><div class="wrap">
+  <div class="kicker">Kontakt</div>
+  <h2>Zatraži ponudu</h2>
+  <p class="sub">Ispunite formu — otvorit će se vaš mejl klijent sa porukama popunjenim. Ako više volite WhatsApp, dugme ispod radi isto.</p>
+  <form id="offer-form" onsubmit="sendMail(event)" novalidate>
+    <div class="form-grid">
+      <div class="field">
+        <label for="f-name">Vaše ime i prezime *</label>
+        <input id="f-name" type="text" placeholder="npr. Amar Kovačević" required>
+      </div>
+      <div class="field">
+        <label for="f-firma">Naziv firme *</label>
+        <input id="f-firma" type="text" placeholder="npr. Kovačević d.o.o." required>
+      </div>
+      <div class="field">
+        <label for="f-kontakt">Telefon ili e-mail *</label>
+        <input id="f-kontakt" type="text" placeholder="+387 61 … ili ime@firma.ba" required>
+      </div>
+      <div class="field">
+        <label for="f-paket">Zanima vas</label>
+        <select id="f-paket">
+          <option value="">— odaberite paket —</option>
+          <option>Računi (50 KM/mj)</option>
+          <option>Servis / radni nalozi (90 KM/mj)</option>
+          <option>Komplet (150 KM/mj)</option>
+          <option>ERP / automatizacija po mjeri</option>
+          <option>Besplatno uvodno mjerenje</option>
+          <option>Nešto drugo</option>
+        </select>
+      </div>
+      <div class="field span2">
+        <label for="f-poruka">Kratki opis situacije</label>
+        <textarea id="f-poruka" placeholder="Npr. imamo 200 ulaznih računa mjesečno, sve ručno kucamo — zanima nas automatizacija i cijena…"></textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn-send">Pošalji e-mailom →</button>
+      <a id="wa-link" href="#" class="btn-wa" onclick="sendWA(event)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </form>
+  <p style="margin-top:14px;font-size:13.5px;color:var(--mut)">* Obavezna polja. Klikom na dugme otvorit će se vaš mejl/WhatsApp — poruka se ne šalje automatski ni ne pohranjuje kod nas.</p>
+</div>  <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:22px">
+    <a href="mailto:info@gamabalkan.io" style="display:flex;align-items:center;gap:10px;border:1px solid #e4e8ee;border-radius:12px;padding:14px 16px;text-decoration:none;color:#0e1116;font-weight:600">
+      <span style="width:34px;height:34px;border-radius:9px;background:#eef4ff;color:#0b47c4;display:grid;place-items:center">✉</span>
+      <span>info@gamabalkan.io<small style="display:block;font-weight:400;color:#5a6472;font-size:12.5px">odgovor u toku radnog dana</small></span></a>
+    <a href="https://wa.me/38763277572?text=Zanima%20me%20ponuda%20—%20GAMA%20BALKAN" style="display:flex;align-items:center;gap:10px;border:1px solid #e4e8ee;border-radius:12px;padding:14px 16px;text-decoration:none;color:#0e1116;font-weight:600">
+      <span style="width:34px;height:34px;border-radius:9px;background:#eafaf3;color:#0a6b3c;display:grid;place-items:center">✆</span>
+      <span>WhatsApp<small style="display:block;font-weight:400;color:#5a6472;font-size:12.5px">+387 63 277 572</small></span></a>
+    <a href="tel:+38763277572" style="display:flex;align-items:center;gap:10px;border:1px solid #e4e8ee;border-radius:12px;padding:14px 16px;text-decoration:none;color:#0e1116;font-weight:600">
+      <span style="width:34px;height:34px;border-radius:9px;background:#fff6e5;color:#8a5300;display:grid;place-items:center">☎</span>
+      <span>Telefon<small style="display:block;font-weight:400;color:#5a6472;font-size:12.5px">radnim danom 8–17</small></span></a>
+  </div>
+</section>
+
+<script>
+function buildBody() {
+  var ime    = document.getElementById('f-name').value.trim();
+  var firma  = document.getElementById('f-firma').value.trim();
+  var kont   = document.getElementById('f-kontakt').value.trim();
+  var paket  = document.getElementById('f-paket').value;
+  var poruka = document.getElementById('f-poruka').value.trim();
+  if (!ime || !firma || !kont) return null;
+  var body = 'Ime: ' + ime + '\n'
+           + 'Firma: ' + firma + '\n'
+           + 'Kontakt: ' + kont + '\n'
+           + (paket ? 'Paket: ' + paket + '\n' : '')
+           + (poruka ? '\nOpis:\n' + poruka : '');
+  return body;
+}
+function sendMail(e) {
+  e.preventDefault();
+  var body = buildBody();
+  if (!body) { alert('Molimo popunite obavezna polja.'); return; }
+  var subj = 'Upit za ponudu — GAMA BALKAN';
+  window.location.href = 'mailto:info@gamabalkan.io'
+    + '?subject=' + encodeURIComponent(subj)
+    + '&body='    + encodeURIComponent(body);
+}
+function sendWA(e) {
+  e.preventDefault();
+  var body = buildBody();
+  if (!body) { alert('Molimo popunite obavezna polja.'); return; }
+  var msg = 'Zdravo GAMA BALKAN,\n\n' + body + '\n\nMolim za ponudu. Hvala!';
+  window.open('https://wa.me/38763277572?text=' + encodeURIComponent(msg), '_blank');
+}
+</script>
+
+<section id="faq"><div class="wrap">
+  <h2>Česta pitanja</h2>
+<details class="reveal"><summary>Šta ako sistem pogrešno pročita račun?</summary><p>Ništa se ne knjiži automatski. Sistem predlaže polja, sumnjiva označi, a knjigovođa potvrđuje. Tačnost mjerimo na vaših 50 računa prije plaćanja; ispod 90% vraćamo uvođenje.</p></details>
+<details class="reveal"><summary>Gdje su moji podaci i mogu li izaći?</summary><p>Na vašem serveru ili na našem u BiH. Dnevni backup, izvoz (CSV + baza) u svakom trenutku, otkaz mjesečni, brisanje 30 dana nakon otkaza uz vašu potvrdu.</p></details>
+<details class="reveal"><summary>Koliko traje uvođenje?</summary><p>Razgovor 30 min, mjerenje 1–2 dana, uvođenje 3–5 radnih dana, obuka 1 h. Ukupno do 5 radnih dana od pristupa dokumentima.</p></details>
+
+  <p class="sub">Kratki odgovori na pitanja koja najčešće dobijamo prije prvog razgovora.</p>
+  <ul class="faq-list">
+    <li>
+      <details>
+        <summary>Trebam li mijenjati postojeći program ili ERP?</summary>
+        <div class="faq-body">Ne mora. Naš sistem se priključuje uz ono što već koristite — uzima dokumente, obrađuje ih i vraća rezultate (CSV, XML, PDF) u formatu koji vaš program prima. Migracija je opcija, ne uvjet.</div>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>Gdje se pohranjuju naši dokumenti i ko ima pristup?</summary>
+        <div class="faq-body">Dokumenti ostaju na vašem serveru ili na infrastrukturi u BiH — ne šalju se u strane oblake bez vaše pisane saglasnosti. Svaki pristup se bilježi sa vremenskim žigom i može se provjeriti revizijskim izvještajem.</div>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>Koliko traje uvođenje i šta ako ne bude radilo?</summary>
+        <div class="faq-body">Pilot na jednoj funkciji (npr. ulazni računi) traje 1–2 nedjelje. Počinjemo besplatnim mjerenjem na vašim dokumentima — ako rezultati ne zadovolje dogovorenu tačnost, ne plaćate uvođenje. Otkaz pretplate je moguć bilo kad, podaci se izvoze u jednom danu.</div>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary>Radi li sistem s bosanskim i ćiriličnim dokumentima?</summary>
+        <div class="faq-body">Da. OCR je podešen za bosanski, hrvatski i engleski tekst, uključujući ćirilicu. Testiramo ga na stvarnim računima iz BiH — to je i jedini pravi test koji nešto dokazuje.</div>
+      </details>
+    </li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="footer-inner">
+    <div>
+      <b>GAMA BALKAN</b> · digitalne usluge za firme · <a href="mailto:info@gamabalkan.io" style="color:var(--acc);text-decoration:none">info@gamabalkan.io</a>
+      <div style="margin-top:6px">Sve radi na vlastitoj infrastrukturi. Dokumenti se ne šalju trećim stranama bez vaše pismene saglasnosti.</div>
+    </div>
+    <div class="footer-links">
+      <a href="#uslovi">Uslovi korištenja</a>
+      <a href="#privatnost">Politika privatnosti</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+  </div>
+  <div id="uslovi" style="margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)">
+    <b style="color:var(--ink)">Uslovi korištenja</b> — Korištenjem ovog sajta prihvatate da su informacije o cijenama i uslugama informativne prirode. Konačni uslovi utvrđuju se pisanim ugovorom. GAMA BALKAN zadržava pravo promjene cijena uz prethodnu obavijest klijentu.
+  </div>
+  <div id="privatnost" style="margin-top:14px;font-size:13px;color:var(--mut)">
+    <b style="color:var(--ink)">Politika privatnosti</b> — Lični podaci koje nam pošaljete putem forme (ime, e-mail, telefon) koriste se isključivo za odgovor na vaš upit i ne prosljeđuju se trećim stranama. Za više informacija pišite na <a href="mailto:info@gamabalkan.io" style="color:var(--acc);text-decoration:none">info@gamabalkan.io</a>.
+  </div>
+</div></footer>
+<a class="fab" href="https://wa.me/38763277572?text=Zanima%20me%20ponuda%20—%20GAMA%20BALKAN">✆ WhatsApp</a>
+</body>
+</html>
