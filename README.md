@@ -14,3 +14,7 @@ Pages:
 Live: https://gamabalkan.io · the HIFZ application itself runs at https://gamabalkan.io/hifz/
 
 Language policy: this site is Bosnian. gamai.io is English.
+
+Licence: Apache-2.0 (see `LICENSE`), the same as the rest of the gamai-io
+repositories. Text and markup in this repository may be reused with the notice
+kept; the third-party names and logos referenced on the pages are not covered.
