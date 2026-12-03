@@ -15,6 +15,7 @@ Live: https://gamabalkan.io · the HIFZ application itself runs at https://gamab
 
 Language policy: this site is Bosnian. gamai.io is English.
 
-Licence: Apache-2.0 (see `LICENSE`), the same as the rest of the gamai-io
-repositories. Text and markup in this repository may be reused with the notice
-kept; the third-party names and logos referenced on the pages are not covered.
+Licence: Apache-2.0 (see `LICENSE`). Most code repositories in this organisation are MIT; this one was
+released under Apache-2.0, which adds an explicit patent grant and is the stricter of the two. Text and
+markup may be reused with the notice kept; the third-party names and logos referenced on the pages are not
+covered.
